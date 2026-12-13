@@ -5,7 +5,8 @@
 <title>Qlear Media | Websites for local businesses</title>
 <meta name="description" content="Qlear Media builds fast, clear websites for local businesses in the Netherlands. Ask for a free redesign preview and see the difference before you decide.">
 <link rel="canonical" href="https://qlearmedia.nl/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f6f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1322" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta property="og:type" content="website">
@@ -16,7 +17,7 @@
 <meta property="og:image" content="https://qlearmedia.nl/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Qlear Media","url":"https://qlearmedia.nl/","logo":"https://qlearmedia.nl/logo.png","image":"https://qlearmedia.nl/og.png","description":"Web design studio building fast, clear websites for local businesses in the Netherlands.","serviceType":"Web design","areaServed":{"@type":"Country","name":"Netherlands"}}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Qlear Media","url":"https://qlearmedia.nl/","logo":"https://qlearmedia.nl/logo-light.png","image":"https://qlearmedia.nl/og.png","description":"Web design studio building fast, clear websites for local businesses in the Netherlands.","serviceType":"Web design","areaServed":{"@type":"Country","name":"Netherlands"}}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,14 +25,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000000; --surface:#111114; --ink:#f5f2ea; --muted:#b0b0ba; --line:#2b2b33;
-  --accent:#ffae00; --accent-ink:#000000;   /* logo yellow: buttons */
-  --pop:#d01e4e;                            /* logo crimson: step numbers */
-  --focus:#00c29a;                          /* logo teal: keyboard focus */
-  color-scheme:dark;
+  --bg:#f6f9fc; --surface:#ffffff; --ink:#0f2a43; --muted:#4a5c70; --line:#d3dce8;
+  --accent:#19b5a5; --accent-ink:#0f2a43;   /* teal: buttons */
+  --pop:#3a6ea5;                            /* blue: step numbers */
+  --focus:#3a6ea5;                          /* keyboard focus ring */
+  color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1322; --surface:#121d33; --ink:#e8f0f8; --muted:#9db0d0; --line:#26354f;
+    --accent:#19b5a5; --accent-ink:#0b1322; --pop:#3a6ea5; --focus:#5fd4c6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1322; --surface:#121d33; --ink:#e8f0f8; --muted:#9db0d0; --line:#26354f;
+  --accent:#19b5a5; --accent-ink:#0b1322; --pop:#3a6ea5; --focus:#5fd4c6; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -43,6 +54,7 @@ a{color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
 .logo{display:block;text-decoration:none}
 .logo img{display:block;height:3.4rem;width:auto}
+picture{display:block}
 .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.8rem 1.3rem;border-radius:.6rem;font-weight:700;text-decoration:none}
 .btn:hover{filter:brightness(1.1)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -55,7 +67,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:1.2
 
 /* before / after demo */
 .compare{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
-.win{border:1px solid var(--line);border-radius:.7rem;overflow:hidden;background:var(--surface);font-size:.78rem;box-shadow:0 12px 30px -18px rgba(255,174,0,.35)}
+.win{border:1px solid var(--line);border-radius:.7rem;overflow:hidden;background:var(--surface);font-size:.78rem;box-shadow:0 12px 30px -18px rgba(15,42,67,.35)}
 .bar{display:flex;gap:.3rem;padding:.45rem .6rem;border-bottom:1px solid var(--line);background:var(--bg)}
 .bar i{width:.5rem;height:.5rem;border-radius:50%;background:var(--line)}
 .cap{padding:.5rem .7rem;font-weight:700;font-size:.8rem;border-top:1px solid var(--line)}
@@ -113,7 +125,7 @@ details[open] p{animation:fade .25s ease-out}
 <body>
 <div class="wrap">
   <header>
-    <a class="logo" href="#top"><img src="logo.png" width="640" height="270" alt="Qlear Media"></a>
+    <a class="logo" href="#top"><picture><source srcset="logo-dark.png" media="(prefers-color-scheme: dark)"><img src="logo-light.png" width="640" height="288" alt="Qlear Media"></picture></a>
     <a class="btn ghost" href="#contact">Get in touch</a>
   </header>
 
@@ -204,7 +216,7 @@ details[open] p{animation:fade .25s ease-out}
   <div class="wrap">
     <div class="cols">
       <div>
-        <img src="logo.png" width="640" height="270" alt="Qlear Media">
+        <picture><source srcset="logo-dark.png" media="(prefers-color-scheme: dark)"><img src="logo-light.png" width="640" height="288" alt="Qlear Media"></picture>
         <p>Clear, fast websites for local businesses.</p>
       </div>
       <nav aria-label="Footer">
