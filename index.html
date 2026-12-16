@@ -60,7 +60,7 @@ picture{display:block}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .hero{padding:2.5rem 0 3.5rem;display:grid;gap:2.5rem}
-.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;max-width:14ch}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;max-width:none;text-wrap:balance}
 .hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:1.25rem 0 1.75rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem}
 @media(min-width:60rem){.hero{grid-template-columns:1.1fr 1fr;align-items:center}}
@@ -132,7 +132,7 @@ details[open] p{animation:fade .25s ease-out}
   <main id="top">
     <div class="hero">
       <div>
-        <h1>Websites waarmee klanten je makkelijk bellen.</h1>
+        <h1>Websites die klanten laten bellen.</h1>
         <p class="lead">Ik bouw snelle, duidelijke websites voor lokale bedrijven, zodat mensen die je online vinden klant worden in plaats van na vijf seconden weg te klikken.</p>
         <div class="cta">
           <a class="btn" href="#contact">Vraag een gratis voorbeeld aan</a>
@@ -233,7 +233,7 @@ details[open] p{animation:fade .25s ease-out}
         <!-- After KvK registration, add: KvK number 12345678 -->
       </div>
     </div>
-    <p class="legal">© 2026 Qlear Media. Alle rechten voorbehouden.</p>
+    <p class="legal">© 2026 Qlear Media. Alle rechten voorbehouden. · <a href="privacy.html">Privacyverklaring</a></p>
   </div>
 </footer>
 </body>
