@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbershop Rijen – Demo door Qlear Media</title>
+<meta name="description" content="Demo-ontwerp voor Barbershop Rijen, gemaakt door Qlear Media.">
+<!-- Demo: niet laten indexeren door zoekmachines -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #151517;      /* houtskool: achtergrond */
+    --panel: #1f1f23;   /* iets lichter: vlakken */
+    --text: #ece7dc;    /* warm gebroken wit */
+    --mute: #a49e91;
+    --brass: #c9a45c;   /* messing: enige accentkleur */
+    --brass-dark: #b08d46;
+    --line: #34343a;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+    line-height: 1.6; font-size: 17px;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  .demo-bar { background: #000; color: var(--mute); font-size: 14px; text-align: center; padding: 8px 16px; }
+  .demo-bar a { color: var(--brass); }
+
+  header.site { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+  .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 20px; text-decoration: none; }
+
+  .btn {
+    display: inline-block; background: var(--brass); color: #17130a;
+    padding: 12px 22px; border-radius: 3px; font-weight: 700; text-decoration: none;
+    border: 0; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { background: var(--brass-dark); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--mute); }
+  .btn.ghost:hover { border-color: var(--brass); color: var(--brass); }
+  .btn.small { padding: 8px 16px; font-size: 15px; }
+
+  .hero { padding: 80px 0 72px; border-bottom: 1px solid var(--line); }
+  .hero h1 {
+    font-size: clamp(44px, 9vw, 96px); line-height: 0.95; letter-spacing: -0.04em;
+    font-weight: 800; margin: 0 0 24px; max-width: 12ch;
+  }
+  .hero p { font-size: 20px; max-width: 46ch; color: var(--mute); margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  section { padding: 60px 0; }
+  h2 { font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.03em; margin: 0 0 8px; line-height: 1.1; }
+  .lead { color: var(--mute); margin: 0 0 32px; max-width: 52ch; }
+
+  /* Dienstenlijst: naam, tijd en omschrijving links; prijs en knop rechts */
+  .services { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .services li {
+    display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .services h3 { margin: 0; font-size: 19px; }
+  .services .time { color: var(--brass); font-size: 14px; margin-left: 8px; font-weight: 400; white-space: nowrap; }
+  .services p { margin: 4px 0 0; color: var(--mute); font-size: 15px; max-width: 60ch; }
+  .services .side { display: flex; align-items: center; gap: 18px; }
+  .services .price { font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; min-width: 4.5ch; text-align: right; }
+  @media (max-width: 640px) {
+    .services li { grid-template-columns: 1fr; }
+    .services .side { justify-content: space-between; }
+    .services .price { text-align: left; }
+  }
+
+  /* Formulier */
+  .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 28px; max-width: 640px; }
+  .field { margin-bottom: 18px; }
+  label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+  input, select {
+    width: 100%; padding: 12px 14px; font: inherit; color: var(--text);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 3px;
+  }
+  input:focus, select:focus { border-color: var(--brass); }
+  .row { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .row { grid-template-columns: 1fr 1fr; } }
+  .hint { color: var(--mute); font-size: 14px; margin: 14px 0 0; }
+  .sent {
+    display: none; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--brass);
+    border-radius: 3px; color: var(--text);
+  }
+  .sent.show { display: block; }
+
+  .two { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .two { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 26px; }
+  .card h3 { margin: 0 0 14px; font-size: 20px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  td:last-child { text-align: right; font-weight: 700; }
+  td.closed { color: var(--mute); font-weight: 400; }
+  .map {
+    min-height: 160px; border: 1px dashed var(--line); border-radius: 4px;
+    display: grid; place-items: center; text-align: center; color: var(--mute); padding: 18px; margin-top: 18px; font-size: 15px;
+  }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  .call-fab { display: none; }
+  @media (max-width: 640px) {
+    body { padding-bottom: 76px; }
+    .call-fab {
+      display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20;
+      text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.5);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  Demo-ontwerp door <a href="https://qlearmedia.nl">Qlear Media</a>. Openingstijden zijn voorbeelden en het afspraakformulier verstuurt niets.
+</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Barbershop Rijen</a>
+    <a class="btn small" href="tel:+31611452669">Bel ons</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Strak geknipt in Rijen.</h1>
+    <p>Knippen, baard en verzorging in een rustige zaak. Plan online een afspraak of bel even.</p>
+    <div class="actions">
+      <a class="btn" href="#afspraak">Afspraak aanvragen</a>
+      <a class="btn ghost" href="#diensten">Bekijk de prijzen</a>
+    </div>
+  </div>
+
+  <section id="diensten">
+    <div class="wrap">
+      <h2>Diensten en prijzen</h2>
+      <p class="lead">Vaste prijzen, zodat je vooraf weet waar je aan toe bent.</p>
+      <ul class="services">
+        <li>
+          <div><h3>Knippen <span class="time">30 min</span></h3>
+          <p>Een strak en verzorgd kapsel, volledig afgestemd op jouw wensen. Geschikt voor elk haartype en elke stijl.</p></div>
+          <div class="side"><span class="price">€ 25</span><a class="btn ghost small" href="#afspraak" data-service="Knippen">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Knippen + Baard <span class="time">30 min</span></h3>
+          <p>Complete verzorging van haar en baard. Professioneel geknipt en netjes in model gebracht voor een frisse look.</p></div>
+          <div class="side"><span class="price">€ 30</span><a class="btn ghost small" href="#afspraak" data-service="Knippen + Baard">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Baard <span class="time">15 min</span></h3>
+          <p>Baard trimmen en modelleren voor een verzorgde en strakke uitstraling.</p></div>
+          <div class="side"><span class="price">€ 10</span><a class="btn ghost small" href="#afspraak" data-service="Baard">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Stoombehandeling <span class="time">30 min</span></h3>
+          <p>Een ontspannende stoombehandeling die de huid reinigt en verzacht. Inclusief masker naar keuze voor extra verzorging van de huid.</p></div>
+          <div class="side"><span class="price">€ 15</span><a class="btn ghost small" href="#afspraak" data-service="Stoombehandeling">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Wassen <span class="time">5 min</span></h3>
+          <p>Verfrissende wasbeurt met professionele producten voor een schoon en verzorgd gevoel.</p></div>
+          <div class="side"><span class="price">€ 5</span><a class="btn ghost small" href="#afspraak" data-service="Wassen">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Knippen + Baard + Wassen + Föhnen <span class="time">40 min</span></h3>
+          <p>Onze complete behandeling. Van wassen tot stylen, voor een perfect verzorgde look van top tot teen.</p></div>
+          <div class="side"><span class="price">€ 35</span><a class="btn ghost small" href="#afspraak" data-service="Knippen + Baard + Wassen + Föhnen">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Kapsel 1 lengte (vaste millimeter) <span class="time">15 min</span></h3>
+          <p>Eenvoudig en strak kapsel in één vaste lengte. Ideaal voor een frisse, nette uitstraling.</p></div>
+          <div class="side"><span class="price">€ 15</span><a class="btn ghost small" href="#afspraak" data-service="Kapsel 1 lengte (vaste millimeter)">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Harsen gezichtsharen <span class="time">10 min</span></h3>
+          <p>Verwijderen van ongewenste gezichtsharen met hars voor een glad en schoon resultaat.</p></div>
+          <div class="side"><span class="price">€ 5</span><a class="btn ghost small" href="#afspraak" data-service="Harsen gezichtsharen">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Oorkaars <span class="time">10 min</span></h3>
+          <p>Ontspannende oorkaarsbehandeling voor een rustgevend en comfortabel gevoel.</p></div>
+          <div class="side"><span class="price">€ 5</span><a class="btn ghost small" href="#afspraak" data-service="Oorkaars">Boeken</a></div>
+        </li>
+        <li>
+          <div><h3>Knippen kinderen (t/m 12 jaar) <span class="time">30 min</span></h3>
+          <p>Speciaal voor kinderen tot en met 12 jaar. Met geduld en aandacht zorgen wij voor een nette en frisse coupe, in een ontspannen en kindvriendelijke sfeer.</p></div>
+          <div class="side"><span class="price">€ 17,50</span><a class="btn ghost small" href="#afspraak" data-service="Knippen kinderen (t/m 12 jaar)">Boeken</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="afspraak" style="padding-top:0">
+    <div class="wrap">
+      <h2>Afspraak aanvragen</h2>
+      <p class="lead">Kies een behandeling en een moment. Je krijgt een bevestiging zodra de afspraak akkoord is.</p>
+      <div class="form-card">
+        <form id="booking" novalidate>
+          <div class="field">
+            <label for="service">Behandeling</label>
+            <select id="service" name="service" required>
+              <option>Knippen</option>
+              <option>Knippen + Baard</option>
+              <option>Baard</option>
+              <option>Stoombehandeling</option>
+              <option>Wassen</option>
+              <option>Knippen + Baard + Wassen + Föhnen</option>
+              <option>Kapsel 1 lengte (vaste millimeter)</option>
+              <option>Harsen gezichtsharen</option>
+              <option>Oorkaars</option>
+              <option>Knippen kinderen (t/m 12 jaar)</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="date">Dag</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Tijd</label>
+              <select id="time" name="time" required></select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="name">Naam</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Telefoonnummer</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+            </div>
+          </div>
+          <button class="btn" type="submit">Afspraak aanvragen</button>
+          <div class="sent" id="sent" role="status">
+            Demo: hier zou nu een aanvraag naar de zaak gaan en zou de klant een bevestiging krijgen. In deze demo wordt niets verstuurd of opgeslagen.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="openingstijden" style="padding-top:0">
+    <div class="wrap two">
+      <div class="card">
+        <h3>Openingstijden</h3>
+        <table>
+          <tr><td>Maandag</td><td class="closed">Gesloten</td></tr>
+          <tr><td>Dinsdag t/m vrijdag</td><td>09:00 – 18:00</td></tr>
+          <tr><td>Zaterdag</td><td>09:00 – 17:00</td></tr>
+          <tr><td>Zondag</td><td class="closed">Gesloten</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Contact en route</h3>
+        <p style="margin:0 0 6px"><strong>Telefoon:</strong> <a href="tel:+31611452669">06 11 45 26 69</a></p>
+        <p style="margin:0">Barbershop Rijen, Rijen</p>
+        <div class="map">Hier komt de kaart met het echte adres.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Barbershop Rijen (demo)</span>
+    <span>Ontwerp door <a href="https://qlearmedia.nl">Qlear Media</a></span>
+  </div>
+</footer>
+
+<a class="btn call-fab" href="tel:+31611452669">Bel nu voor een afspraak</a>
+
+<script>
+  // Tijdsloten van 09:00 t/m 17:30, per half uur (voorbeeld)
+  var time = document.getElementById('time');
+  for (var h = 9; h <= 17; h++) {
+    ['00', '30'].forEach(function (m) {
+      var o = document.createElement('option');
+      o.textContent = (h < 10 ? '0' : '') + h + ':' + m;
+      time.appendChild(o);
+    });
+  }
+  // Vroegste dag is vandaag
+  var date = document.getElementById('date');
+  date.min = new Date().toISOString().split('T')[0];
+
+  // "Boeken"-knoppen kiezen de behandeling in het formulier vooraf
+  document.querySelectorAll('[data-service]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('service').value = a.getAttribute('data-service');
+    });
+  });
+
+  // Demo: laat alleen een melding zien, er wordt niets verstuurd
+  var form = document.getElementById('booking');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    document.getElementById('sent').classList.add('show');
+  });
+</script>
+</body>
+</html>
