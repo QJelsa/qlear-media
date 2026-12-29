@@ -58,6 +58,16 @@ input[type=text],select{width:100%;padding:.9rem;background:var(--coal);color:va
 footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--mute);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<style>
+.hero,.slider,.gal div{--ink:#f2f3f5;--mute:#b6bac4;color:var(--ink)}.gal div{color:var(--mute)}
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]){--bg:#f4f4f6;--coal:#e6e7ec;--ink:#101114;--mute:#525764;--line:#00000022;color-scheme:light}
+:root:not([data-theme="dark"]) nav{background:#f4f4f6d9}
+}
+:root[data-theme="light"]{--bg:#f4f4f6;--coal:#e6e7ec;--ink:#101114;--mute:#525764;--line:#00000022;color-scheme:light}
+:root[data-theme="light"] nav{background:#f4f4f6d9}
+:focus-visible{outline-color:var(--ink)}
+</style>
 </head>
 <body>
 <nav><div class="w"><a class="logo" href="#top">DETAILM</a><a class="btn" href="#offerte">Offerte aanvragen</a></div></nav>
