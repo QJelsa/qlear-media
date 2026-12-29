@@ -122,13 +122,13 @@ let seed, swirls=[];
 function draw(){
   const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio,2),c=cv.getContext("2d");
   if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);
-    swirls=Array.from({length:900},()=>[Math.random()*w,Math.random()*h,8+Math.random()*40,Math.random()*7,.5+Math.random()*1.6])}
+    swirls=Array.from({length:1400},()=>[6+Math.pow(Math.random(),.8)*(w*.5+100),Math.random()*7,.06+Math.random()*.4,Math.random()*14-7,Math.random()*14-7])}
   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
   const lx=w*rg.value/100-40,ly=h*.3;
-  for(const [x,y,r,a,len] of swirls){
-    const near=Math.max(0,1-Math.hypot(x-lx,y-ly)/(w*.6+120));
-    c.strokeStyle=`rgba(230,232,240,${.07+near*.6})`;c.lineWidth=.7;
-    c.beginPath();c.arc(x,y,r,a,a+len);c.stroke();
+  for(const [r,a,len,dx,dy] of swirls){
+    const near=Math.max(0,1-r/(w*.5+100));
+    c.strokeStyle=`rgba(230,232,245,${.04+near*near*.8})`;c.lineWidth=.6;
+    c.beginPath();c.arc(lx+dx,ly+dy,r,a,a+len);c.stroke();
   }
 }
 function move(){sl.style.setProperty("--x",rg.value+"%");draw()}
@@ -149,6 +149,44 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: redu
   gsap.utils.toArray(".vis").forEach(e=>gsap.from(e,{clipPath:"inset(100% 0 0 0)",duration:1.3,ease:"expo.inOut",scrollTrigger:{trigger:e,start:"top 80%"}}));
   gsap.from(rg,{value:92,duration:1.8,ease:"power2.inOut",onUpdate:move,scrollTrigger:{trigger:sl,start:"top 70%"}});
 }
+</script>
+<style>.vis.ppf,.vis.coat,.vis.pol,.vis.int{background:linear-gradient(160deg,#1c1e28,#040405)}.vis canvas{clip-path:none;background:none}</style>
+<script>
+(()=>{
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const R=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+const dot=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+const line=(c,a,b,d,e,s,l=1)=>{c.strokeStyle=s;c.lineWidth=l;c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()};
+const fx={
+// steenslag: links blijft een putje, rechts stuitert het steentje van de folie
+ppf(c,w,h,t){const m=w/2;c.fillStyle="#5b50ff26";c.fillRect(m,0,m,h);line(c,m,0,m,h,"#fff",2);
+ for(let i=0;i<12;i++){const p=(t*.45+R(i))%1,x=R(i+20)*w,y=h*(.15+R(i+40)*.75),q=p*2;
+  if(p<.5)dot(c,x-(1-q)*140,y-(1-q)*100,3,"#c9ccd6");
+  else if(x<m){for(let k=0;k<5;k++)line(c,x,y,x+Math.cos(k*1.3+i)*9,y+Math.sin(k*1.3+i)*9,`rgba(255,255,255,${2-q})`)}
+  else{const s=q-1;c.strokeStyle=`rgba(160,150,255,${1-s})`;c.beginPath();c.arc(x,y,4+s*30,0,7);c.stroke();dot(c,x+s*70,y-s*90,3,`rgba(201,204,214,${1-s})`)}}},
+// water parelt en rolt van de coating
+coat(c,w,h,t){for(let i=0;i<70;i++){const fast=i%6==0,r=2+R(i+9)*(fast?7:10),x=R(i)*w,y=(R(i+3)*h+(fast?t*(60+R(i)*90):0))%(h+40)-20;
+  if(fast)line(c,x,y-50,x,y,"#ffffff18",r);
+  dot(c,x+2,y+3,r,"#0008");const g=c.createRadialGradient(x-r*.3,y-r*.4,0,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.3,"#8d93b0");g.addColorStop(1,"#23263a");dot(c,x,y,r,g)}},
+// de poetsmachine haalt de wassporen weg
+pol(c,w,h,t){const px=w*(.5+.42*Math.sin(t*.7)),lx=w*.62,ly=h*.35;dot(c,lx,ly,5,"#fff");
+ c.save();c.beginPath();c.rect(px,0,w-px,h);c.clip();c.lineWidth=.6;
+ for(let i=0;i<500;i++){const r=6+R(i)*w*.6,a=R(i+7)*7;c.strokeStyle=`rgba(230,232,245,${Math.max(.05,.7-r/w)})`;c.beginPath();c.arc(lx,ly,r,a,a+.3);c.stroke()}c.restore();
+ const y=h*.62;dot(c,px,y,56,"#2416c4cc");dot(c,px,y,38,"#0b0c10");for(let k=0;k<6;k++){const a=t*9+k*1.05;line(c,px,y,px+Math.cos(a)*34,y+Math.sin(a)*34,"#555a68",4)}},
+// leer met stiksel: de doek veegt het stof weg
+int(c,w,h,t){for(let x=10;x<w;x+=16)for(let y=12;y<h*.55;y+=16)dot(c,x+(y/16%2)*8,y,2,"#000");
+ for(const y of[h*.66,h*.74]){line(c,0,y+7,w,y+7,"#000",5);c.setLineDash([13,9]);line(c,0,y,w,y,"#d8d2c8",2.5);c.setLineDash([])}
+ const px=((t*.22)%1.4)*w;for(let i=0;i<350;i++){const x=R(i)*w;if(x>px)dot(c,x,R(i+5)*h,.6+R(i+11)*1.6,"#b9a98e99")}
+ const g=c.createLinearGradient(px-90,0,px,0);g.addColorStop(0,"#fff0");g.addColorStop(1,"#ffffff30");c.fillStyle=g;c.fillRect(px-90,0,90,h)}
+};
+document.querySelectorAll(".vis").forEach(el=>{
+ const cv=document.createElement("canvas"),c=cv.getContext("2d"),f=fx[el.classList[1]];el.appendChild(cv);let on=false;
+ const frame=ms=>{const w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio,2);
+  if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);f(c,w,h,still?1.5:ms/1000);if(on&&!still)requestAnimationFrame(frame)};
+ new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)requestAnimationFrame(frame)}).observe(el);
+});
+})();
 </script>
 </body>
 </html>
